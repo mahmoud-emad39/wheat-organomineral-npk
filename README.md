@@ -12,10 +12,14 @@ same nitrogen and potassium nutrition as the mineral fertiliser?
 ## Data
 
 `data/wheat_npk.csv` is a tidy table of the treatment means and standard errors printed in
-Tables 2, 3 and 4 of Erenoglu et al. (2023). The experiment applied three P rates
+Tables 2, 3 and 4 of Erenoğlu et al. (2023).
+
+The experiment applied three P rates
 (25, 50 and 75 mg P per kg soil) of each fertiliser, plus an untreated control, and measured
 N and K concentration and uptake in the shoot at tillering (45 days) and in the stover and
 grain at maturity (150 days).
+
+**Reference:** Erenoğlu, E. B., Morsy Mohammed Morsy, M. E., and Dündar, Ş. (2023). The effect of organomineral fertilizer phosphorus on the availability of phosphorus in a calcareous soil. *Applied Ecology and Environmental Research*, 21(5), 4545-4562. https://doi.org/10.15666/aeer/2105_45454562
 
 Columns: `table`, `sampling`, `variable`, `organ`, `unit`, `treatment`, `form`,
 `rate_mg_kg`, `mean`, `se`, `duncan`.
