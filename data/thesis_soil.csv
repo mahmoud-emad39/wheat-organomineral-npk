@@ -1,0 +1,7 @@
+parameter,value,unit,rating,method
+Organic matter,1.2,percent,low,Schlicting and Blume (1966)
+CaCO3,27,percent,very high,Hizalan and Unal (1966)
+pH (1:2.5 soil:water),7.63,,slightly alkaline,Jackson (1972)
+Extractable P,6.7,kg P2O5 per da,moderate,Olsen et al. (1954)
+Extractable K,119,kg K2O per da,high,Carson (1980)
+Sand-silt-clay,17-28-55,percent,clay,Bouyoucos (1951)

@@ -1,0 +1,17 @@
+experiment,table,fertilizer,form,p2o5_percent,organic_matter_percent,rate_mg_kg,p_mg_per_pot,fertilizer_mg_per_pot,soil_g_per_pot
+I,Table 3.2,OMF,OMF,22.3,25,0,0.00,0,250
+I,Table 3.2,OMF,OMF,22.3,25,25,6.25,64,250
+I,Table 3.2,OMF,OMF,22.3,25,50,12.50,128,250
+I,Table 3.2,OMF,OMF,22.3,25,75,18.75,193,250
+I,Table 3.2,TSP (MF),MF,42,0,0,0.00,0,250
+I,Table 3.2,TSP (MF),MF,42,0,25,6.25,34,250
+I,Table 3.2,TSP (MF),MF,42,0,50,12.50,68,250
+I,Table 3.2,TSP (MF),MF,42,0,75,18.75,102,250
+II,Table 3.3,OMF,OMF,22.3,25,0,0,0,3000
+II,Table 3.3,OMF,OMF,22.3,25,25,75,770,3000
+II,Table 3.3,OMF,OMF,22.3,25,50,150,1540,3000
+II,Table 3.3,OMF,OMF,22.3,25,75,225,2290,3000
+II,Table 3.3,TSP (MF),MF,42,0,0,0,0,3000
+II,Table 3.3,TSP (MF),MF,42,0,25,75,409,3000
+II,Table 3.3,TSP (MF),MF,42,0,50,150,818,3000
+II,Table 3.3,TSP (MF),MF,42,0,75,225,1227,3000
