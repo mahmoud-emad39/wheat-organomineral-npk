@@ -276,6 +276,8 @@ The plant, Figures 4.4, 4.5 and 4.6:
   at 25; shoot P uptake at 25 and 50; grain P content at 25; total P uptake at 25). All
   but one of the eleven are at 25 or 50 mg P per kg.
 
+![Phosphorus in the OMF and MF treatments, from the thesis figures](figures/thesis_phosphorus.png)
+
 ### Where the thesis text and its figures disagree
 
 Three places, and the analysis follows the printed letters, which are the test output,
