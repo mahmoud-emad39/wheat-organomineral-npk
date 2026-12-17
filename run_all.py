@@ -7,10 +7,10 @@ import sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 # 2. Each script is also runnable on its own.
-SCRIPTS = ["analysis.py", "maturity.py", "statistics.py"]
+SCRIPTS = ["analysis.py", "maturity.py", "statistics.py", "phosphorus.py"]
 
 for script in SCRIPTS:
     print(f"\n=== {script} ===")
     subprocess.run([sys.executable, script], check=True)
 
-print("\nall three analyses finished")
+print("\nall four analyses finished")

@@ -1,7 +1,8 @@
 # Wheat: organomineral vs mineral phosphorus fertiliser
 
-A small Python analysis of the treatment means printed in the paper, and an R analysis of
-the plot-level data, comparing an organomineral phosphorus fertiliser (OMF) with a
+A small Python analysis of the treatment means printed in the paper, a second one of the
+phosphorus results in the MSc thesis the paper came from, and an R analysis of the
+plot-level data, comparing an organomineral phosphorus fertiliser (OMF) with a
 conventional mineral phosphorus fertiliser (MF) applied at the same P rates to wheat in
 a pot experiment.
 
@@ -38,7 +39,7 @@ tests on that file, as described under "The R analysis" below.
 
 ## What the scripts do
 
-Three Python scripts, each runnable on its own, plus `run_all.py` to run all of them in
+Four Python scripts, each runnable on its own, plus `run_all.py` to run all of them in
 order.
 
 **`analysis.py`** (pandas + matplotlib), the tillering stage, Table 2:
@@ -72,6 +73,9 @@ order.
    18 at maturity), with means, standard errors, letters, difference, percentage and
    whether the letters separate the pair.
 
+**`phosphorus.py`** (pandas + matplotlib), the phosphorus results from the MSc thesis,
+described under "The third analysis" below.
+
 ## How to run it
 
 ```bash
@@ -79,7 +83,7 @@ pip install -r requirements.txt
 python3 run_all.py
 ```
 
-`run_all.py` runs all three scripts from the repository root, so the relative paths to
+`run_all.py` runs all four scripts from the repository root, so the relative paths to
 `data/`, `figures/` and `results/` resolve. Each script can also be run on its own
 (`python3 maturity.py`) from the repository root. Requires pandas and matplotlib.
 
@@ -148,6 +152,165 @@ python3 run_all.py
   carry through to a higher total K uptake at maturity.
 
 ![N and K uptake and grain concentration at maturity, OMF vs MF](figures/wheat_maturity.png)
+
+## The third analysis: the phosphorus results in the MSc thesis
+
+The paper's tables carry nitrogen and potassium. The phosphorus side of the same
+experiment is in the MSc thesis the paper came from, and `phosphorus.py` analyses it.
+
+**Reference:** Morsy Mohamed Morsy, M. E. (2019). *Organomineral fertilizer phosphorus
+availability in a calcareous soil*. MSc thesis, Çukurova University, Institute of Natural
+and Applied Sciences, Department of Soil Science and Plant Nutrition, Adana, 59 pp. The
+cover page dates the thesis 2019 and the abstract page 2022.
+
+### Data
+
+Two files hold what the thesis prints as tables, unchanged:
+
+- `data/thesis_soil.csv` is Table 3.1, the Arık series soil the trial was grown in:
+  1.2 % organic matter, 27 % CaCO3, pH 7.63, 6.7 kg P2O5 per da of extractable P,
+  119 kg K2O per da of extractable K and 55 % clay, each with the method the table names.
+  A calcareous clay soil with little organic matter is the soil the thesis is about:
+  applied P is fixed by calcium in it, and Olsen P is the measure of what stays
+  available to the plant.
+- `data/thesis_design.csv` is Tables 3.2 and 3.3: the two fertilisers (OMF, 22.3 % P2O5
+  and 25 % organic matter; TSP, 42 % P2O5), the three P rates, and the P and the
+  fertilizer each container received. The pot experiment used 3 kg of soil per pot, so
+  25, 50 and 75 mg P per kg soil are 75, 150 and 225 mg P per pot, as 770, 1540 and
+  2290 mg of OMF or 409, 818 and 1227 mg of TSP.
+
+The phosphorus results themselves are not tabulated in the thesis. They are printed as
+bar charts, Figures 4.1 to 4.6, and `data/thesis_p.csv` holds one row per bar: 12
+measurements across the seven treatments, each with the Duncan letter printed over the
+bar and the figure and panel it was read from.
+
+Columns: `figure`, `variable`, `organ`, `unit`, `treatment`, `form`, `rate_mg_kg`,
+`mean`, `duncan`.
+
+Each mean was read off its figure at the resolution of the axis, so 0.1 on the 0 to 40
+Olsen P axis and 0.001 on the 0 to 0.6 shoot P axis. Two relations the thesis works with
+check the reading: shoot P uptake against shoot P concentration times shoot dry weight,
+and total P uptake against the harvest rest plus the grain. The two sides of each check
+come from different figures and agree to within 0.1 mg per pot.
+
+The Olsen P rows carry `unlabelled` as their unit, because Figure 4.1 prints no unit on
+its axis. The values, 12 to 36, are where Olsen P in mg P per kg soil sits, and the
+6.7 kg P2O5 per da of Table 3.1 is about 11 mg P per kg in the topsoil, so mg P per kg
+is what the two sources support. The thesis does not print it, so it is not asserted
+here.
+
+### What the script does
+
+1. Prints Table 3.1 and the P applied per pot from Table 3.3.
+2. For Olsen P at 45 and 90 days, and for each measurement in the plant, prints OMF, MF,
+   OMF − MF and that difference as a percentage of MF, with both Duncan letters and
+   whether the letters separate the pair.
+3. Prints how the Olsen P moved between the two samplings.
+4. Calculates the apparent recovery of the applied P: the extra P the crop took up over
+   the untreated control, as a percentage of the P applied to the pot.
+5. Writes `results/thesis_omf_vs_mf.csv` (36 comparisons) and `results/p_recovery.csv`
+   (3 rates), and draws `figures/thesis_phosphorus.png`, six panels.
+
+### What the phosphorus analysis shows
+
+Available P in the soil, Figure 4.1:
+
+| sampling | rate (mg P/kg) | OMF | MF | OMF − MF | % | Duncan | separated |
+|---|---|---|---|---|---|---|---|
+| 45 days | 25 | 21.5 | 19.7 | +1.8 | +9.1 | c / c | no |
+| 45 days | 50 | 27.1 | 24.5 | +2.6 | +10.6 | a / b | yes |
+| 45 days | 75 | 27.5 | 27.6 | −0.1 | −0.4 | a / a | no |
+| 90 days | 25 | 22.7 | 18.8 | +3.9 | +20.7 | d / e | yes |
+| 90 days | 50 | 28.0 | 24.1 | +3.9 | +16.2 | b / cd | yes |
+| 90 days | 75 | 35.6 | 26.3 | +9.3 | +35.4 | a / bc | yes |
+
+The plant, Figures 4.4, 4.5 and 4.6:
+
+| variable | organ | rate | OMF | MF | OMF − MF | % | Duncan | separated |
+|---|---|---|---|---|---|---|---|---|
+| P_conc (%) | shoot | 25 | 0.397 | 0.308 | +0.089 | +28.9 | c / d | yes |
+| P_conc (%) | shoot | 50 | 0.492 | 0.443 | +0.049 | +11.1 | ab / b | no |
+| P_conc (%) | shoot | 75 | 0.492 | 0.473 | +0.019 | +4.0 | a / ab | no |
+| P_uptake (mg/pot) | shoot | 25 | 10.93 | 7.58 | +3.35 | +44.2 | c / d | yes |
+| P_uptake (mg/pot) | shoot | 50 | 14.94 | 12.44 | +2.50 | +20.1 | a / bc | yes |
+| P_uptake (mg/pot) | shoot | 75 | 14.88 | 14.02 | +0.86 | +6.1 | a / ab | no |
+| P_conc (%) | harvest rest | 25 | 0.032 | 0.030 | +0.002 | +6.7 | bc / c | no |
+| P_conc (%) | harvest rest | 50 | 0.036 | 0.037 | −0.001 | −2.7 | abc / ab | no |
+| P_conc (%) | harvest rest | 75 | 0.040 | 0.040 | 0.000 | 0.0 | a / a | no |
+| P_conc (%) | grain | 25 | 0.177 | 0.160 | +0.017 | +10.6 | a / a | no |
+| P_conc (%) | grain | 50 | 0.174 | 0.167 | +0.007 | +4.2 | a / a | no |
+| P_conc (%) | grain | 75 | 0.174 | 0.167 | +0.007 | +4.2 | a / a | no |
+| P_content (mg/pot) | harvest rest | 25 | 9.07 | 8.82 | +0.25 | +2.8 | c / c | no |
+| P_content (mg/pot) | harvest rest | 50 | 10.74 | 10.63 | +0.11 | +1.0 | b / b | no |
+| P_content (mg/pot) | harvest rest | 75 | 13.05 | 12.69 | +0.36 | +2.8 | a / a | no |
+| P_content (mg/pot) | grain | 25 | 17.76 | 14.83 | +2.93 | +19.8 | b / cd | yes |
+| P_content (mg/pot) | grain | 50 | 17.87 | 16.43 | +1.44 | +8.8 | b / bc | no |
+| P_content (mg/pot) | grain | 75 | 20.91 | 20.80 | +0.11 | +0.5 | a / a | no |
+| P_uptake_total (mg/pot) | stover + grain | 25 | 26.85 | 23.64 | +3.21 | +13.6 | b / c | yes |
+| P_uptake_total (mg/pot) | stover + grain | 50 | 28.59 | 27.03 | +1.56 | +5.8 | b / b | no |
+| P_uptake_total (mg/pot) | stover + grain | 75 | 34.00 | 33.54 | +0.46 | +1.4 | a / a | no |
+
+- **Available P.** At 45 days OMF was above MF at 25 and 50 mg P per kg (21.5 against
+  19.7, and 27.1 against 24.5, the second separated by the letters) and level with it at
+  75 (27.5 against 27.6). At 90 days OMF was above MF at all three rates, and the letters
+  separate all three: 22.7 against 18.8, 28.0 against 24.1, 35.6 against 26.3.
+- **The two samplings.** Between them the OMF pots held or gained Olsen P (+1.2, +0.9 and
+  +8.1) while the MF pots lost a little (−0.9, −0.4 and −1.3) and so did the untreated
+  control (−1.6). Read together with the 90-day column, the P applied as OMF stayed
+  available in the soil longer than the same amount applied as TSP.
+- **Tillering.** Shoot P concentration was higher under OMF at all three rates (0.397
+  against 0.308, 0.492 against 0.443, 0.492 against 0.473 %), and the letters separate
+  the 25 pair only. Shoot P uptake was higher at all three (10.93 against 7.58, 14.94
+  against 12.44, 14.88 against 14.02 mg per pot) and is separated at 25 and 50.
+- **Maturity.** P in the harvest rest does not separate at any rate, in concentration or
+  in content. Grain P concentration does not separate either: all seven treatments share
+  letter a there, so the letters separate nothing at all in that measurement. Grain P
+  content separates at 25 mg P per kg (17.76 against 14.83 mg per pot), and total P
+  uptake separates at 25 (26.85 against 23.64).
+- **Recovery of the applied P.** 13.0 % against 8.7 % at 25 mg P per kg, 7.6 against 6.6
+  at 50, and 7.5 against 7.3 at 75. Both fertilisers recover less of what is applied as
+  the rate rises, and the gap between them is widest where the rate is lowest.
+- **Direction.** 11 of the 36 OMF-MF comparisons are separated by the printed letters and
+  every one of them is in OMF's favour: two in shoot dry weight and nine in phosphorus
+  (Olsen P at 45 days at 50; Olsen P at 90 days at all three rates; shoot P concentration
+  at 25; shoot P uptake at 25 and 50; grain P content at 25; total P uptake at 25). All
+  but one of the eleven are at 25 or 50 mg P per kg.
+
+### Where the thesis text and its figures disagree
+
+Three places, and the analysis follows the printed letters, which are the test output,
+rather than the sentences:
+
+- The text says of the 45-day sampling that the higher Olsen P under OMF at 25 and 50
+  "was not statistically significant". The letters over the bars separate OMF from MF at
+  50 mg P per kg (a against b).
+- The text says shoot P concentration was significantly higher under OMF at all three
+  rates and that the difference grew as the rate fell. The letters separate the 25 pair
+  only.
+- The text says grain P content was higher under OMF except at the highest rate and that
+  "those differences were significant". The letters separate the 25 pair only.
+
+### What the third analysis does not use
+
+- **An organic treatment on its own.** The trial has an untreated control, OMF and MF.
+  There is no organic-fertilizer-only treatment, so the organic part appears only as the
+  25 % organic matter inside the OMF granule (Tables 3.2 and 3.3), and the thesis cannot
+  separate the effect of that organic matter from the effect of mixing it with TSP.
+- **The standard errors.** The figures print error bars, but only the bars and the
+  letters were read. The re-drawn figure therefore shows means, and the letters carry
+  the significance.
+- **Figures 4.7 to 4.9**, nitrogen and potassium in the shoot, the harvest rest and the
+  grain. They are the same measurements the paper's tables carry, and the two analyses
+  above already cover them.
+- **Tables 2.1 to 2.3**, the organic waste produced in Turkey, the organic matter per
+  unit area and the cost of the recommended rates. They are background, not trial
+  results.
+- **The `P_ppm` column of `data/trial_tidy.csv`.** Its means at the T1 sampling run from
+  2750 to 5326, two orders of magnitude above the Olsen P of Figure 4.1 (12 to 36), and
+  the two files order the treatments differently: in the plot-level file the control
+  (2894) is above MG25 (2750), in Figure 4.1 the control (14.0) is well below MF25
+  (19.7). The two are not combined here, and which of them is the thesis's Olsen P is
+  unresolved.
 
 ## The R analysis: the plot-level data
 
@@ -241,3 +404,10 @@ uptake, which would take total uptake rather than concentration.
 - In the R analysis every pot is one replicate and every variable and stage is its own
   one-way design. The file records no blocking and no randomisation, so neither is
   accounted for.
+- In the thesis analysis the phosphorus means are read off bar charts, so each carries a
+  reading error of about half the step of its axis (0.05 on the Olsen P axis, 0.0005 on
+  the shoot P axis). A difference smaller than that is not meaningful, and no test of any
+  kind is calculated from those numbers.
+- The thesis prints no raw data for the pot experiment, only the figures, so the
+  replicate-level analysis done in R on the paper's trial file cannot be repeated for
+  phosphorus: that file carries no P concentration and no P uptake.
